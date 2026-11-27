@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DealLedger — Black Friday deals, read at the store and stamped</title>
+<meta name="description" content="A hand-checked ledger of real Black Friday and Cyber Monday 2026 deals: product, store, sale price, usual price, discount, an honest is-it-a-deal signal, and the time each price was read.">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <p class="brand"><span class="brand-mark">▤</span> DealLedger</p>
+    <h1>Black Friday deals, read at the store and stamped.</h1>
+    <p class="tagline">Every entry in this ledger was found and read by a person on
+    <strong>Friday 27 November 2026</strong> — the product, its store, its sale price, its usual
+    price, and an honest note on whether the discount is real. No scraped feeds, no invented
+    prices, no placeholders.</p>
+    <p class="stats-line">37 checked deals · 6 categories · prices compared across 16 retailers ·
+    last price read 27 Nov 2026, 23:14 WIB (UTC+7)</p>
+  </div>
+</header>
+
+<main>
+  <section class="controls" aria-label="Deal finder controls">
+    <div class="control search-control">
+      <label for="search-input">Search deals</label>
+      <input id="search-input" type="search" placeholder="Try “OLED”, “earbuds”, “robot vacuum”…" autocomplete="off">
+    </div>
+    <div class="control">
+      <label for="category-select">Category</label>
+      <select id="category-select"></select>
+    </div>
+    <div class="control">
+      <label for="store-select">Store</label>
+      <select id="store-select"></select>
+    </div>
+    <div class="control">
+      <label for="discount-select">Minimum discount</label>
+      <select id="discount-select">
+        <option value="0">Any discount</option>
+        <option value="20">20% or more</option>
+        <option value="30">30% or more</option>
+        <option value="40">40% or more</option>
+        <option value="50">50% or more</option>
+      </select>
+    </div>
+    <div class="control">
+      <label for="signal-select">Deal signal</label>
+      <select id="signal-select">
+        <option value="all">All signals</option>
+        <option value="new-low">New low</option>
+        <option value="strong">Strong price</option>
+        <option value="routine">Routine sale</option>
+        <option value="inflated">Inflated claim</option>
+      </select>
+    </div>
+    <div class="control">
+      <label for="sort-select">Sort by</label>
+      <select id="sort-select">
+        <option value="best">Best first (deal score)</option>
+        <option value="discount">Biggest discount %</option>
+        <option value="savings">Biggest saving ($)</option>
+        <option value="price-low">Price: low to high</option>
+        <option value="price-high">Price: high to low</option>
+      </select>
+    </div>
+    <div class="control clear-control">
+      <button id="clear-filters" type="button">Clear filters</button>
+    </div>
+    <p id="result-count" class="result-count" role="status"></p>
+  </section>
+
+  <section id="deal-grid" class="deal-grid" aria-label="Deals"></section>
+
+  <section class="how-we-check" aria-label="How we check">
+    <h2>How we check</h2>
+    <p>On the evening of Friday 27 November 2026 (WIB, UTC+7) we read The Verge's Black Friday
+    deals roundup, updated 26 November 2026, which names a store and a price for every deal it
+    lists. Each entry in this ledger comes from that reading. Where a card says
+    <em>“Price read at the store page”</em>, we also opened the product page at the store itself
+    the same evening and the price or product matched there — Best Buy, the PlayStation Store,
+    Target and Amazon pages among them.</p>
+    <p>Every card shows where its price was read and when, the same product's price at other
+    stores when the roundup listed one, and any code or condition a price depends on. The
+    discount percentage is always computed from the two prices on the card, so the maths can
+    never drift from the prices.</p>
+    <h3>The signals, honestly</h3>
+    <ul class="signal-key">
+      <li><span class="signal-badge signal-new-low">New low</span> The source or the store says this is the lowest price seen for the product.</li>
+      <li><span class="signal-badge signal-strong">Strong price</span> A genuine, deep cut against the usual price — the kind worth acting on this weekend.</li>
+      <li><span class="signal-badge signal-routine">Routine sale</span> A real discount, but the ordinary sale price every store is charging. No rush.</li>
+      <li><span class="signal-badge signal-inflated">Inflated claim</span> The headline percentage leans on a reference price nobody actually pays. Judge the dollars, not the percent.</li>
+    </ul>
+    <p>The deal score (0–100) blends the discount, the dollars saved and the signal above, so
+    sorting by “Best first” floats genuine bargains over inflated headlines. Prices were true
+    when read; Black Friday prices move hourly, so the store page is the final word.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>DealLedger — an original, hand-checked deal ledger for Black Friday &amp; Cyber Monday 2026.
+  Prices read Friday 27 November 2026, WIB (UTC+7). Store links open the product at its store;
+  prices there may have changed since the check time on each card.</p>
+</footer>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>

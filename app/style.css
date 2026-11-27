@@ -1,0 +1,310 @@
+/* DealLedger — a paper-ledger look: warm paper, ink text, red discount ink.
+   System fonts only; the site loads nothing from anywhere else. */
+
+:root {
+  --paper: #faf5ea;
+  --card: #fffdf6;
+  --ink: #211c12;
+  --ink-soft: #5c5545;
+  --rule: #d9cfb8;
+  --accent: #9a3412;
+  --accent-ink: #b91c1c;
+  --green: #166534;
+  --green-bg: #dcfce7;
+  --teal: #0f766e;
+  --teal-bg: #ccfbf1;
+  --gray-bg: #e7e2d5;
+  --red: #991b1b;
+  --red-bg: #fee2e2;
+  --gold: #92400e;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.site-header {
+  background: var(--ink);
+  color: var(--paper);
+  border-bottom: 6px double var(--gold);
+}
+
+.header-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 28px 20px 24px;
+}
+
+.brand {
+  margin: 0 0 6px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.35rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.brand-mark { color: #f59e0b; }
+
+.site-header h1 {
+  margin: 0 0 10px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2.1rem;
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+.tagline { margin: 0 0 10px; max-width: 62ch; color: #efe7d3; }
+
+.stats-line {
+  margin: 0;
+  font-size: 0.92rem;
+  color: #f59e0b;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+main {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* ---------------------------------------------------------- controls */
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+  align-items: end;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-top: 4px solid var(--accent);
+  padding: 16px;
+  margin-bottom: 8px;
+}
+
+.control label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+  margin-bottom: 5px;
+}
+
+.control input,
+.control select {
+  width: 100%;
+  padding: 9px 10px;
+  font-size: 0.98rem;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+}
+
+.search-control { grid-column: span 2; }
+
+.clear-control button {
+  width: 100%;
+  padding: 10px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--paper);
+  background: var(--accent);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.clear-control button:hover { background: var(--accent-ink); }
+
+.result-count {
+  grid-column: 1 / -1;
+  margin: 2px 0 0;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* ---------------------------------------------------------- deal cards */
+
+.deal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.deal-card {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-left: 5px solid var(--gold);
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.category-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--ink-soft);
+}
+
+.signal-badge {
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 3px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.signal-new-low { background: var(--green-bg); color: var(--green); }
+.signal-strong { background: var(--teal-bg); color: var(--teal); }
+.signal-routine { background: var(--gray-bg); color: var(--ink-soft); }
+.signal-inflated { background: var(--red-bg); color: var(--red); }
+
+.deal-name {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.22rem;
+  line-height: 1.25;
+}
+
+.deal-store { margin: 0; color: var(--ink-soft); font-size: 0.95rem; }
+
+.price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+  border-top: 1px dashed var(--rule);
+  border-bottom: 1px dashed var(--rule);
+  padding: 8px 0;
+}
+
+.sale-price {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.usual-price {
+  font-size: 1.05rem;
+  color: var(--ink-soft);
+  text-decoration: line-through;
+}
+
+.discount-pill {
+  background: var(--accent-ink);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.95rem;
+  padding: 3px 9px;
+  border-radius: 4px;
+}
+
+.savings-line { margin: 0; font-size: 0.95rem; }
+
+.evidence { margin: 0; font-size: 0.93rem; color: #3d372a; }
+
+.also-at { margin: 0; font-size: 0.88rem; color: var(--ink-soft); }
+
+.deal-note {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--gold);
+}
+
+.checked-line {
+  margin: auto 0 0;
+  padding-top: 6px;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+.store-link {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 10px 14px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+.store-link:hover { background: var(--accent); }
+
+.empty-state {
+  grid-column: 1 / -1;
+  padding: 28px;
+  text-align: center;
+  background: var(--card);
+  border: 1px dashed var(--rule);
+  font-size: 1.05rem;
+}
+
+/* ---------------------------------------------------------- how we check */
+
+.how-we-check {
+  margin-top: 30px;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-top: 4px solid var(--ink);
+  padding: 20px 24px;
+}
+
+.how-we-check h2 {
+  margin: 0 0 10px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.5rem;
+}
+
+.how-we-check h3 { margin: 18px 0 8px; font-size: 1.05rem; }
+
+.how-we-check p { max-width: 78ch; }
+
+.signal-key { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.signal-key li { display: flex; gap: 10px; align-items: baseline; }
+.signal-key .signal-badge { flex: 0 0 auto; }
+
+.site-footer {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 10px 20px 34px;
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+}
+
+/* ---------------------------------------------------------- phone layout */
+
+@media (max-width: 760px) {
+  .site-header h1 { font-size: 1.55rem; }
+  .controls { grid-template-columns: 1fr 1fr; }
+  .search-control { grid-column: 1 / -1; }
+  .deal-grid { grid-template-columns: 1fr; }
+  .sale-price { font-size: 1.8rem; }
+  main { padding: 14px; }
+}
